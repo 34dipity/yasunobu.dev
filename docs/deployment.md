@@ -32,3 +32,20 @@ Before the first Actions deployment, [disconnect Workers Builds](https://develop
 Disconnecting builds leaves the deployed site available.
 After merging, confirm the Deploy workflow succeeds and verify the page and response headers at `https://sakashita.yasunobu.dev`.
 Remove the repository from the Cloudflare GitHub App's access and revoke the former build token when no other deployment needs them.
+
+## Verify the hostname and recover a release
+
+Before merging, run `mise x -- just plan worker-site-homepage` in [worker-sites](https://github.com/34dipity/worker-sites/blob/main/docs/import-existing-settings.md).
+Require an empty plan.
+In Cloudflare, open **Workers & Pages**, select `yasunobu-homepage`, and open **Deployments**.
+Record the version ID serving the working page.
+Pause if two versions share traffic.
+
+If the deployment stops or the page checks fail, compare the active version with the recorded ID.
+If the working version still serves the page, investigate the failure before retrying.
+If the failed version serves the page, request approval to [roll back](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).
+After approval, confirm the failed deployment remains active and select **Rollback** from the recorded version's menu.
+Leave the Custom Domain unchanged.
+
+Check that the recorded version receives 100% of traffic.
+Verify the public page and headers again and confirm the domain plan remains empty.
