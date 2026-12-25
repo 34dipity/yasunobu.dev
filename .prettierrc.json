@@ -4,6 +4,10 @@
     {
       "files": ["*.json", "*.jsonc", "*.yml", "*.yaml"],
       "options": { "useTabs": false }
+    },
+    {
+      "files": "wrangler.jsonc",
+      "options": { "trailingComma": "none" }
     }
   ]
 }
