@@ -5,7 +5,7 @@ Personal homepage at sakashita.yasunobu.dev.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/yasunobu.dev.git
+git clone https://github.com/34dipity/yasunobu.dev.git
 cd yasunobu.dev
 mise trust
 mise install
