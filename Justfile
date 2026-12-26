@@ -9,8 +9,10 @@ check revisions="HEAD": (commit-messages revisions)
     actionlint
     zizmor --pedantic .github/workflows
     gitleaks git --log-opts="--diff-merges=first-parent HEAD" --redact --no-banner
-    sh test/git-hooks.sh
     npm run check
+
+hooks:
+    sh test/git-hooks.sh
 
 [private]
 [script("sh", "-eu")]
