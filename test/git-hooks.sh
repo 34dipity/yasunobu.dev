@@ -12,7 +12,9 @@ done
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
 cd "${fixture}"
 git init --quiet --initial-branch=main
-ln -s "${project}/mise.toml" mise.toml
+cp "${project}/mise.toml" mise.toml
+export MISE_STATE_DIR="${fixture}/mise-state"
+mise trust "${fixture}/mise.toml"
 ln -s "${project}/node_modules" node_modules
 cp "${project}/Justfile" "${project}/lefthook.yml" "${project}/committed.toml" "${project}/package.json" "${project}/.prettierrc.json" .
 cp -R "${project}/.lefthook" .

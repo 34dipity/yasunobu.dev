@@ -13,14 +13,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy
+  verify:
+    name: Verify the homepage
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment:
-      name: production
-      url: https://sakashita.yasunobu.dev
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -31,20 +30,29 @@ jobs:
           version: "2026.12.8"
       - run: mise x -- npm ci
       - run: mise x -- just check
-      - name: Fetch deployment credentials
-        id: doppler
-        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
-        with:
-          auth-method: token
-          doppler-token: ${{ secrets.DOPPLER_TOKEN }}
-          doppler-project: yasunobu-dev
-          doppler-config: prd
-          inject-env-vars: false
-      - name: Deploy static assets
+      - name: Preserve the verified homepage
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$CLOUDFLARE_ACCOUNT_ID"
-          mise x -- npm run deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ steps.doppler.outputs.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ steps.doppler.outputs.CLOUDFLARE_ACCOUNT_ID }}
+          tar --create --file website-candidate.tar dist wrangler.jsonc
+          sha256sum website-candidate.tar > website-candidate.sha256
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: homepage-${{ github.run_attempt }}
+          path: |
+            website-candidate.tar
+            website-candidate.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish the verified homepage
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read # SAFETY: The shared job checks the site's deployment rules and approval history.
+      contents: read
+    uses: 34dipity/worker-sites/.github/workflows/publish-static-site.yml@9cabefbafd7d9f3827e9112bc4eb12f9714c45a2
+    with:
+      artifact: ${{ needs.verify.outputs.artifact }}
+    secrets:
+      DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
