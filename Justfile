@@ -7,7 +7,7 @@ check revisions="HEAD": (commit-messages revisions)
     lefthook validate
     shellcheck .lefthook/pre-push/check test/git-hooks.sh
     actionlint
-    zizmor --pedantic .github/workflows
+    zizmor --offline --pedantic .github/workflows
     gitleaks git --log-opts="--diff-merges=first-parent HEAD" --redact --no-banner
     npm run check
 
