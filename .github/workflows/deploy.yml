@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Verify the homepage
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
