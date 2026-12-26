@@ -17,7 +17,7 @@
     "check": "npm run format:check && npm run typecheck && npm test && npm run build && npm run lint:html && npm run deploy -- --dry-run && npm audit --audit-level=high"
   },
   "dependencies": {
-    "hono": "4.13.27"
+    "hono": "5.0.4"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
