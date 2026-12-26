@@ -51,7 +51,7 @@ jobs:
     permissions:
       actions: read # SAFETY: The shared job checks the site's deployment rules and approval history.
       contents: read
-    uses: 34dipity/worker-sites/.github/workflows/publish-static-site.yml@9cabefbafd7d9f3827e9112bc4eb12f9714c45a2
+    uses: 34dipity/worker-sites/.github/workflows/publish-static-site.yml@c11e20043e058b1f17ab9a8d70aec4f5dda06ff1
     with:
       artifact: ${{ needs.verify.outputs.artifact }}
     secrets:

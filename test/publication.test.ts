@@ -2,6 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+test("the workflow audit selects offline checks explicitly", (): void => {
+	const recipes = readFileSync(new URL("../Justfile", import.meta.url), "utf8");
+	assert.match(
+		recipes,
+		/^\s*zizmor --offline --pedantic \.github\/workflows$/m,
+	);
+});
+
 test("the publication archive keeps routing outside the static Worker", (): void => {
 	const raw = readFileSync(
 		new URL("../wrangler.jsonc", import.meta.url),
